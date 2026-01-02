@@ -1,5 +1,6 @@
 from sentence_transformers import SentenceTransformer
 import numpy as np
+import torch
 
 import DocumentChunker as dc
 
@@ -13,7 +14,7 @@ class EmbeddingManager:
     def _load_model(self):
         
         try:
-            self.model = SentenceTransformer(self.model_name)
+            self.model = SentenceTransformer(self.model_name, device='cpu')
         except Exception as e:
             self.model_name = "all-MiniLM-L6-v2"
             raise e
@@ -22,7 +23,11 @@ class EmbeddingManager:
         
         embeddings = np.array([])
         if self.model is not None:
-            embeddings = self.model.encode(text, show_progress_bar=True)
+            with torch.inference_mode():
+                embeddings = self.model.encode(text, 
+                                               batch_size=32,
+                                               normalize_embeddings= True,
+                                               convert_to_numpy= True)
         else:
             self._load_model()
         
