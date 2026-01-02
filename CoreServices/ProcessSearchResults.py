@@ -1,6 +1,7 @@
 #from VectorStore import VectorStore
 from EmbeddingManager import EmbeddingManager
 from Retriever import RetrieverPipeline
+from ChromaManager import ChromaManager
 from openai import OpenAI
 
 import os
@@ -16,13 +17,9 @@ class ProcessSearchResults:
 
     # Initialize Vector Store that returns chromadb.Collection
     def _initialize_vector_store(self) -> chromadb.Collection:
-
-        sys.path.append('Utilities')
-        from Utilities.utility_vector_store import UtilityVectorStore
-
-        vectorstore_instance = UtilityVectorStore(collection_name="pdf_documents", persist_directory="data/vector_store")
-
-        return_value = vectorstore_instance.get_vector_collection()
+        
+        vectorstore_instance = ChromaManager()
+        return_value = vectorstore_instance.get_collection()
         return return_value
 
     # Initialize Embedding Manager with specified model

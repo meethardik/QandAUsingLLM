@@ -1,7 +1,7 @@
 import subprocess
 import sys
 
-sys.path.append("Webapp/Frontend")
+sys.path.append("Webapp")
 
 def run_streamlit_app():
 

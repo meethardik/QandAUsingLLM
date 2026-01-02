@@ -14,8 +14,8 @@ class ProcessDocument:
         try:
             print("Starting document processing...")
             # Load PDF and generate chunks
-            pdf_chunks = DocumentChunker.DocumentChunker().genreate_pdf_chunks(DocumentChunker.DocumentChunker().load_pdf())
-            generated_texts = [chunk['text'] for chunk in pdf_chunks]
+            pdf_chunks = DocumentChunker.DocumentChunker().generate_pdf_chunks(DocumentChunker.DocumentChunker().load_pdf())
+            generated_texts = [chunk.text for chunk in pdf_chunks]
 
             # Generate embeddings
             transformer_model_name = os.getenv("TRANSFORMER_MODEL_NAME")
